@@ -81,7 +81,7 @@ class Program {
   /** Tells it where everything is. It may hear this again, after a data file that was missing. */
   void restart(String without) throws JSONException {
     File copies = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), app.getString(R.string.name) + " backups");
-    JSONObject start = new JSONObject().put("data", data().getPath()).put("copies", copies.getPath()).put("bank", new File(data(), "questions.db").getPath()).put("port", 4747).put("key", key).put("phone", true);
+    JSONObject start = new JSONObject().put("data", data().getPath()).put("copies", copies.getPath()).put("bank", new File(data(), "questions.db").getPath()).put("port", 4747).put("key", key).put("phone", true).put("counted", !app.getResources().getBoolean(R.bool.trial));
     if (without != null) start.put("without", without);
     send(new JSONObject().put("start", start));
   }

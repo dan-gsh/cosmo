@@ -1,10 +1,12 @@
 // The program as an app runs it: in a process beside the window, so that nothing it works out ever holds the window up. The two talk in small messages.
 // The window says where the files are and when to close, the program asks for what only the window can do. How the messages travel is the app's own matter:
 // desktop/program.mjs and android/program.mjs.
-import { appendFileSync, mkdirSync, renameSync, statSync } from 'node:fs'
+import { appendFileSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { format } from 'node:util'
 import { start } from './main.mjs'
+import { crashOf } from './pulse.mjs'
+import about from '../package.json' with { type: 'json' }
 
 const LONG = 1_000_000
 
@@ -14,7 +16,7 @@ function keepLog(data) {
   mkdirSync(data, { recursive: true })
   try { if (statSync(file).size > LONG) renameSync(file, join(data, 'cosmo.old.log')) } catch { /* the first time */ }
   for (const kind of ['warn', 'error']) { const say = console[kind].bind(console); console[kind] = (...what) => { say(...what); write(format(...what)) } }
-  process.on('uncaughtException', e => { console.error('Stopped:', e); process.exit(1) }) // the window starts it again
+  process.on('uncaughtException', e => { console.error('Stopped:', e); try { writeFileSync(join(data, 'crash.json'), JSON.stringify(crashOf(e, about.version))) } catch { /* no room */ } process.exit(1) }) // the window starts it again
 }
 
 /** `say` sends a message to the window. What comes back is for the messages from there. `own` is what this app does in another way than by asking its window. */

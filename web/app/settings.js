@@ -96,7 +96,9 @@ export function Settings() {
       <div class="row"><${Button} icon="gear" onClick=${() => openForestSettings()}>Forest and heatmap…<//></div><p class="hint">Scenery, weather, what plants a tree, heatmap colours, layout. Cosmo’s own colours follow the scenery.</p>
     <//>
     ${files?.app && html`<${Section} title="Updates"><${Switch} value=${v.updates} onChange=${updates => save({ updates })}>${phone ? 'Fetch new versions by themselves' : 'Install new versions by themselves'}<//>
-      <p class="hint">Cosmo asks GitHub a few times a day whether there is one, and fetches it${phone ? ' over Wi-Fi. Today then has a button that installs it' : '. It installs when you close Cosmo'}, and your data stays.</p><//>`}
+      <p class="hint">Cosmo asks GitHub a few times a day whether there is one, and fetches it${phone ? ' over Wi-Fi. Today then has a button that installs it' : '. It installs when you close Cosmo'}, and your data stays.</p><//>
+    <${Section} title="Counting"><${Switch} value=${v.counted} onChange=${counted => save({ counted })}>Count this Cosmo<//>
+      <p class="hint">So that its makers know how many people use Cosmo, it tells their website every ten minutes that it is open: whether it is on Windows or Android, its version, and when it last said so. After a crash it also says where in the code that was. Never what you enter, and nothing that says who you are.</p><//>`}
     <${Section} title="Your data" text=${files && (files.file ? `${phone ? 'On this phone' : 'In plain files on this computer'}, and nowhere else.` : 'This is a demo. Nothing you do here is kept.')}><${Data} /><//>
     <details class="more"><summary>Advanced</summary><div class="stack">
     <${Section} title="Reviews" text="Dated by FSRS, the model Anki uses, fitted to how you rate.">

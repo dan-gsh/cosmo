@@ -264,9 +264,12 @@ Before a new version changes the data file, Cosmo puts a copy of it in `AppData\
 Afterwards everything that was in it before is compared, value by value. If Cosmo can't open at all, it looks for a newer version and offers to install it.
 
 Cosmo goes online only to read a playlist you add and to play its videos (YouTube), to get the questions (GitHub, where GATE Overflow keeps its books), to look for a newer version of
-itself a few times a day (GitHub), and for live weather
+itself a few times a day (GitHub), to be counted (this project's website, see below), and for live weather
 if you switch that on (MET Norway, with OpenStreetMap to find your city). The player is YouTube's own, so YouTube sees what you watch, as on its own site. It is loaded
 when you start a playlist, not before.
+
+**Being counted:** while it is open, an installed Cosmo tells the website every ten minutes whether it is on Windows or Android, its version, and when it last said so. After a crash it also says what kind
+of error it was and where in Cosmo's code. It has no number that stands for you, and says nothing of what you enter. The website keeps totals only. Settings → Counting switches it off.
 
 **If a playlist can't be read:** Cosmo reads playlists the way YouTube's own page does, which YouTube can change at any time.
 Then type the playlist's length by hand, or enter a free YouTube Data API key in Settings → Advanced.
@@ -285,6 +288,15 @@ Then type the playlist's length by hand, or enter a free YouTube Data API key in
 The Android app is signed with a key that `tools/android-key.ps1` makes once. **Keep a copy of it somewhere safe:** Android updates a Cosmo only with one that has the same key.
 A newer Node for Android: `node tools/android-runtime.mjs --newest`. Then put the packages from `android/runtime` into the release `android-runtime`, as Termux deletes them after a while.
 
+## The website's numbers
+
+https://cosmo-gate.vercel.app/admin shows downloads, active users, how many are online, and crashes. On Vercel the project needs two things, once, for Production only:
+
+1. **Storage** → Upstash for Redis, from the Marketplace, connected to the project. It brings its own variables, `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+2. **Settings** → **Environment Variables** → `ADMIN_PASSWORD`, with at least 12 characters. A new one signs everybody out.
+
+Then deploy again. `GITHUB_TOKEN` is optional: a token without any rights, should GitHub ever refuse to say the number of downloads.
+
 ## Where things are
 
     desktop/main.mjs      the app's window; program.mjs runs the program below beside it
@@ -298,6 +310,7 @@ A newer Node for Android: `node tools/android-runtime.mjs --newest`. Then put th
     server/mixed.mjs      mixed tests: which questions, the time, and what came of them
     server/books.mjs      gets GATE Overflow's books; pyq/ cuts the questions out of them, and its topics.mjs says which topic each section belongs to
     server/copies.mjs     the daily copies, and the way back to one
+    server/pulse.mjs      tells the website that this Cosmo is open, so that it can be counted
     server/version.mjs    what there is to say about versions; desktop/update.mjs fetches and installs them
     server/score.mjs      the preparation score
     server/stats.mjs      everything measured on the Stats page
@@ -316,6 +329,7 @@ A newer Node for Android: `node tools/android-runtime.mjs --newest`. Then put th
     tools/icon.mjs        draws the app's icon; try-installer.ps1 installs, updates and removes Cosmo on GitHub's computers; sample.mjs makes the data files in test/data
     tools/apk.mjs         packs the Android app; android-runtime.mjs prepares Node for it, try-apk.mjs tries it on a simulated phone, android-key.ps1 makes its key, bell.mjs its bell
     site/                 the page with the download, https://cosmo-gate.vercel.app, and the terms and conditions; vercel.json says how Vercel serves it
+    api/                  what the website works out: pulse.mjs counts the Cosmos that are open, get.mjs the downloads, and admin.mjs gives the numbers to site/admin. npm run site shows it all with made-up numbers
     docs/                 the pictures in the README
     AGENTS.md             the rules for changing Cosmo, for people and their AI agents
     CHANGELOG.md          what is new in each version; tools/changes.mjs gives a release its part of it

@@ -1,0 +1,28 @@
+/* The numbers for whoever makes Cosmo. Colours and type are those of the website, from style.css. */
+:root { --windows: #257de0; --android: #f47230; }
+@media (prefers-color-scheme: dark) { :root { --windows: #338ced; --android: #e76624; } }
+[hidden] { display: none !important; }
+.admin { max-width: 1240px; margin: 0 auto; padding-bottom: 40px; font-size: 16px; }
+.admin header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; text-align: left; }
+.brand a { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+button, select, input { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); color: var(--ink); font: inherit; } button { font-weight: 600; cursor: pointer; }
+button.main { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+form { display: grid; gap: 10px; max-width: 320px; margin: 12vh auto 0; } form h1 { margin-bottom: 8px; font-size: 32px; }
+#trouble { margin: 12px 0; text-align: center; font-weight: 600; } #trouble:empty { display: none; }
+#numbers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; transition: opacity .15s; } #numbers.waiting { opacity: .5; }
+
+.figures, .charts { display: grid; gap: 16px; margin: 0; } .figures { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } .charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.card, .figures > div { min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
+.figures dt { color: var(--ink-2); font-size: 15px; } .figures dd { margin: 0; } .figures .sum { font-size: 34px; line-height: 1.2; font-weight: 600; } .figures .parts { display: flex; flex-wrap: wrap; gap: 0 12px; color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.card h2 { font-size: 18px; } .about { color: var(--ink-2); font-size: 14px; text-wrap: pretty; }
+.title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+.choice { display: flex; } .choice button { min-height: 32px; padding: 0 10px; font-size: 14px; border-radius: 0; } .choice button + button { border-left: 0; } .choice button:first-child { border-radius: 6px 0 0 6px; } .choice button:last-child { border-radius: 0 6px 6px 0; } .choice [aria-pressed=true] { background: var(--wash); }
+
+.key { display: flex; gap: 16px; margin: 10px 0 4px; font-size: 14px; color: var(--ink-2); } .key span, .tip span { display: flex; align-items: center; gap: 6px; } .key i, .tip i { width: 14px; height: 0; border-top: 3px solid; border-radius: 2px; }
+.windows { color: var(--windows); } .android { color: var(--android); }
+.plot { position: relative; height: 200px; } .plot svg { display: block; width: 100%; height: 100%; touch-action: pan-y; } .plot text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grid { stroke: var(--line); } .cross { stroke: var(--ink-3); } .curve { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .dot { fill: currentColor; stroke: var(--raised); stroke-width: 2; }
+.tip { position: absolute; top: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised); box-shadow: 0 6px 20px -6px var(--shade); font-size: 14px; line-height: 1.4; white-space: nowrap; pointer-events: none; } .tip b { color: var(--ink); font-variant-numeric: tabular-nums; } .tip span { color: var(--ink-2); }
+details { margin-top: 8px; font-size: 14px; } summary { width: max-content; color: var(--ink-2); cursor: pointer; }
+.wide { max-height: 300px; margin-top: 8px; overflow: auto; } table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; } td { font-variant-numeric: tabular-nums; }

@@ -23,6 +23,7 @@ const FIELDS = {
   theme: ['auto', oneOf('auto', 'light', 'dark')],
   youtubeKey: ['', text(200)],
   updates: [true, bool], // newer versions install themselves
+  counted: [true, bool], // the website may count this Cosmo: pulse.mjs
 
   focusMinutes: [90, int(1, 480)],
   breakMinutes: [5, int(1, 120)],

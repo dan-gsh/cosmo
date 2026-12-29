@@ -21,6 +21,7 @@
     "apk:try": "node tools/apk.mjs --try",
     "demo": "node --disable-warning=ExperimentalWarning server/main.mjs --demo --open",
     "dev": "node --disable-warning=ExperimentalWarning --watch server/main.mjs",
+    "site": "node tools/site.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\""
   },
   "build": {

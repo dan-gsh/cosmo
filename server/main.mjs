@@ -15,6 +15,7 @@ import { createPractice, openBank } from './practice.mjs'
 import { createMixed } from './mixed.mjs'
 import { createBooks } from './books.mjs'
 import { createVersion } from './version.mjs'
+import { createPulse } from './pulse.mjs'
 import about from '../package.json' with { type: 'json' }
 
 const HOST = '127.0.0.1', HOUR = 3_600_000
@@ -31,9 +32,10 @@ const listen = (web, port, last = port + 10) => new Promise((done, fail) => {
  * year in memory.
  * When the data file is gone or empty and there are copies, it doesn't begin with a blank one: the error has the newest copy as `lost`, and `without` says what to do, 'copy' or 'new'.
  * With a `key` it answers only who brings that along. On a phone every other app can reach this one's address.
+ * Only a Cosmo that somebody installed is `counted`: see pulse.mjs.
  * A `phone` has its screen off most of the time, and the app beside this program shows the clock then: `desk.clock` hears of every change of it.
  */
-export async function start({ data, bank, copies: folder = join(data, 'backups'), port = 0, demo = false, desk = null, without = null, key = null, phone = false }) {
+export async function start({ data, bank, copies: folder = join(data, 'backups'), port = 0, demo = false, desk = null, without = null, key = null, phone = false, counted = false }) {
   if (!demo) makeFolder(data)
   const file = join(data, 'cosmo.db'), lost = demo ? null : lostData(file, [folder, join(data, 'backups')]), empty = demo || !(statSync(file, { throwIfNoEntry: false })?.size > 0)
   if (lost && !['copy', 'new'].includes(without)) throw Object.assign(new Error(`Your data file is ${statSync(file, { throwIfNoEntry: false }) ? 'empty' : 'missing'}: ${file}`), { lost })
@@ -42,6 +44,7 @@ export async function start({ data, bank, copies: folder = join(data, 'backups')
   if (demo) await (await import('./demo.mjs')).fillDemo(store, clock, questions) // the app is built without it
   const copies = demo ? null : createCopies({ db, store, file, folder, beside: join(data, 'backups') }), daily = copies && setInterval(copies.keep, HOUR).unref()
   const version = createVersion(store, { version: about.version, first })
+  const pulse = counted && !demo ? createPulse({ store, app: phone ? 'android' : 'windows', version: about.version, crash: join(data, 'crash.json') }) : null
   copies?.keep(); desk?.theme(store.settings().theme); desk?.updates(store.settings().updates)
   const timer = createTimer(store, { alive: phone ? Date.now() : null }), practice = createPractice({ store, bank: questions, timer }), mixed = createMixed({ store, practice, timer }), books = createBooks({ file: bank, folder: join(data, 'books'), practice })
   const web = createWeb({ store, weather, forest: createForest(store, weather), timer, practice, mixed, books, copies, version, desk, key, phone, changed: () => face() }), at = await listen(web, port)
@@ -58,7 +61,7 @@ export async function start({ data, bank, copies: folder = join(data, 'backups')
     get busy() { return timer.current()?.phase === 'focus' || mixed.running() != null },
     /** Hears out the last request, a page that closes sends one, and leaves the data file whole. */
     async close() {
-      clearInterval(daily); clearInterval(seen)
+      clearInterval(daily); clearInterval(seen); pulse?.stop()
       await new Promise(done => { web.close(done); web.closeIdleConnections(); setTimeout(done, 1000).unref() })
       practice.use(null); db.close()
     },

@@ -28,7 +28,7 @@ let updates = null, again = false, busy = false, ending = false, late = null
 
 function run() {
   program = utilityProcess.fork(here('program.mjs'), [], { serviceName: 'Cosmo' })
-  const start = more => program.postMessage({ start: { ...FILES, port: url ? Number(new URL(url).port) : PORT, ...more } }); start()
+  const start = more => program.postMessage({ start: { ...FILES, port: url ? Number(new URL(url).port) : PORT, counted: INSTALLED && !process.env.CI, ...more } }); start()
   program.on('message', async m => {
     if (m.ready) { const moved = url !== m.ready; url = m.ready; if (!window) open(); else if (moved) window.loadURL(url) } // begun again, the page goes on by itself
     else if (m.missing) { const without = await missing(m); if (without) start({ without }); else { lost = closing = true; program.kill(); app.exit(0) } }

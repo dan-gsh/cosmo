@@ -113,7 +113,7 @@ There are eight sceneries to choose from, and two more that turn up around Chris
 
 There is no account, and nobody else gets to see what you enter. Your record is one ordinary file that belongs to you, and Cosmo keeps a copy of each of the last 14 days.
 
-It goes online only for your YouTube playlists, to get the questions once, to look for a newer version of itself, and for real weather in your forest if you switch that on.
+It goes online only for your YouTube playlists, to get the questions once, to look for a newer version of itself, to be counted among the Cosmos in use, which you can switch off, and for real weather in your forest if you switch that on.
 
 ## Get Cosmo
 

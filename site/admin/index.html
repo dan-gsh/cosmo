@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers, Cosmo</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body class="admin">
+<header>
+  <p class="brand"><a href="/"><img src="/icon.svg" alt="" width="32" height="32">Cosmo</a></p>
+  <div class="tools" id="tools" hidden>
+    <label>Show <select id="range"><option value="7">the last 7 days</option><option value="30" selected>the last 30 days</option><option value="90">the last 90 days</option><option value="365">the last year</option></select></label>
+    <button id="out" type="button">Sign out</button>
+  </div>
+</header>
+
+<form id="door" hidden>
+  <h1>Numbers</h1>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="main" type="submit">Sign in</button>
+</form>
+<p id="trouble" role="alert"></p>
+
+<main id="numbers" hidden>
+  <dl class="figures" id="figures"></dl>
+  <div class="charts" id="charts">
+  <section class="card" id="latest" aria-labelledby="crash-title">
+    <h2 id="crash-title">Latest crashes</h2>
+    <p class="about">What kind of error it was, and where in Cosmo’s code. Only crashes of the program behind the window are reported.</p>
+    <div class="wide" id="crashes"></div>
+  </section>
+  </div>
+  <p class="about">Days are India’s, and weeks begin on Monday. Each installed Cosmo counts once, so somebody with a computer and a phone counts twice. A Cosmo that is offline, older than the counting, or has it switched off is missing.</p>
+</main>
+</body>
+</html>
